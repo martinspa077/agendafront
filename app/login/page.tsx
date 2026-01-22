@@ -6,6 +6,7 @@ import { API_URL } from '@/lib/constants';
 async function getDepartments(): Promise<Departamento[]> {
     // SSR Fetch - this runs on the server
     // Ensure the backend URL is accessible from the container or host
+    console.log(API_URL);
     const res = await fetch(`${API_URL}/health/departamentos-unidades`, {
         cache: 'no-store', // Always fetch fresh data
     });
