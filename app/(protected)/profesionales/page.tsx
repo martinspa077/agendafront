@@ -109,37 +109,80 @@ export default async function ProfesionalesPage({
                         </div>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
-                            <h3 className="text-lg font-semibold text-slate-800 mb-4 border-b pb-2">Horarios de Atención</h3>
-                            <pre className="text-sm text-slate-600 bg-slate-50 p-4 rounded-lg overflow-x-auto">
-                                {JSON.stringify(result.horarios, null, 2)}
-                            </pre>
-                        </div>
-
-                        <div className="space-y-6">
-                            <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
-                                <h3 className="text-lg font-semibold text-slate-800 mb-4 border-b pb-2">Agendas Activas</h3>
-                                {result.agendas?.length > 0 ? (
-                                    <ul className="space-y-2">
+                    {/* Agendas Activas */}
+                    <div className="bg-white p-6 rounded-xl shadow-sm border-l-4 border-blue-500 overflow-hidden">
+                        <h3 className="text-lg font-semibold text-slate-800 mb-4 border-b pb-2">Agendas Activas</h3>
+                        {result.agendas?.length > 0 ? (
+                            <div className="overflow-x-auto">
+                                <table className="w-full text-left">
+                                    <thead className="bg-slate-50 border-b border-slate-200">
+                                        <tr>
+                                            <th className="px-6 py-3 text-xs font-bold text-slate-500 uppercase tracking-wider">Fecha</th>
+                                            <th className="px-6 py-3 text-xs font-bold text-slate-500 uppercase tracking-wider">Horario</th>
+                                            <th className="px-6 py-3 text-xs font-bold text-slate-500 uppercase tracking-wider text-center">Modo</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-slate-100">
                                         {result.agendas.map((agenda: any) => (
-                                            <li key={agenda.id} className="p-3 bg-green-50 text-green-700 rounded-md text-sm border border-green-100">
-                                                Agenda #{agenda.id} - {agenda.tipo}
-                                            </li>
+                                            <tr key={agenda.id} className="hover:bg-slate-50 transition-colors">
+                                                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900 capitalize">
+                                                    {new Date(agenda.fecha).toLocaleDateString('es-ES', { weekday: 'short', day: '2-digit', month: 'short', timeZone: 'UTC' })}
+                                                </td>
+                                                <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
+                                                    {agenda.horario}
+                                                </td>
+                                                <td className="px-6 py-4 whitespace-nowrap text-sm text-center">
+                                                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${agenda.modo === 'Presencial' ? 'bg-green-100 text-green-800' : 'bg-indigo-100 text-indigo-800'}`}>
+                                                        {agenda.modo}
+                                                    </span>
+                                                </td>
+                                            </tr>
                                         ))}
-                                    </ul>
-                                ) : (
-                                    <p className="text-slate-400 italic">No hay agendas activas asociadas.</p>
-                                )}
+                                    </tbody>
+                                </table>
                             </div>
+                        ) : (
+                            <p className="text-slate-400 italic">No hay agendas activas asociadas.</p>
+                        )}
+                    </div>
 
-                            <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
-                                <h3 className="text-lg font-semibold text-slate-800 mb-4 border-b pb-2">Licencias</h3>
-                                <pre className="text-sm text-slate-600 bg-slate-50 p-4 rounded-lg overflow-x-auto">
-                                    {JSON.stringify(result.licencias, null, 2) || 'Sin licencias registradas'}
-                                </pre>
+                    {/* Licencias */}
+                    <div className="bg-white p-6 rounded-xl shadow-sm border-l-4 border-blue-500 overflow-hidden">
+                        <h3 className="text-lg font-semibold text-slate-800 mb-4 border-b pb-2">Licencias</h3>
+                        {result.licencias?.length > 0 ? (
+                            <div className="overflow-x-auto">
+                                <table className="w-full text-left">
+                                    <thead className="bg-slate-50 border-b border-slate-200">
+                                        <tr>
+                                            <th className="px-6 py-3 text-xs font-bold text-slate-500 uppercase tracking-wider">Tipo</th>
+                                            <th className="px-6 py-3 text-xs font-bold text-slate-500 uppercase tracking-wider">Desde</th>
+                                            <th className="px-6 py-3 text-xs font-bold text-slate-500 uppercase tracking-wider">Hasta</th>
+                                            <th className="px-6 py-3 text-xs font-bold text-slate-500 uppercase tracking-wider">Detalle</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-slate-100">
+                                        {result.licencias.map((licencia: any) => (
+                                            <tr key={licencia.id} className="hover:bg-slate-50 transition-colors">
+                                                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900">
+                                                    {licencia.tipo}
+                                                </td>
+                                                <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
+                                                    {new Date(licencia.fechaInicio).toLocaleDateString('es-ES')}
+                                                </td>
+                                                <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
+                                                    {new Date(licencia.fechaFin).toLocaleDateString('es-ES')}
+                                                </td>
+                                                <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500 italic">
+                                                    {licencia.motivo || '-'}
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
                             </div>
-                        </div>
+                        ) : (
+                            <p className="text-slate-400 italic">Sin licencias registradas</p>
+                        )}
                     </div>
                 </div>
             )}

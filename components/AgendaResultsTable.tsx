@@ -13,7 +13,7 @@ interface AgendaResult {
     nroTelefonicos: number;
     agendaMes: {
         vinculo: {
-            profesional: { nombre: string; apellido: string };
+            profesional: { nombre: string; apellido: string; numeroDocumento: string };
             especialidad: { nombre: string };
             unidad: { nombre: string };
         };
@@ -55,6 +55,7 @@ export default function AgendaResultsTable({ agendas }: Props) {
                             <th className="px-6 py-3 text-xs font-bold text-slate-500 uppercase tracking-wider">Fecha</th>
                             <th className="px-6 py-3 text-xs font-bold text-slate-500 uppercase tracking-wider">Horario</th>
                             <th className="px-6 py-3 text-xs font-bold text-slate-500 uppercase tracking-wider">Profesional</th>
+                            <th className="px-6 py-3 text-xs font-bold text-slate-500 uppercase tracking-wider">Documento</th>
                             <th className="px-6 py-3 text-xs font-bold text-slate-500 uppercase tracking-wider">Especialidad</th>
                             <th className="px-6 py-3 text-xs font-bold text-slate-500 uppercase tracking-wider text-center">Cupos</th>
                             <th className="px-6 py-3 text-xs font-bold text-slate-500 uppercase tracking-wider text-center">Modo</th>
@@ -79,6 +80,9 @@ export default function AgendaResultsTable({ agendas }: Props) {
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-800 font-medium">
                                             {prof.apellido}, {prof.nombre}
+                                        </td>
+                                        <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
+                                            {prof.numeroDocumento}
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
                                             {agenda.agendaMes.vinculo.especialidad.nombre}
@@ -106,7 +110,7 @@ export default function AgendaResultsTable({ agendas }: Props) {
                                     </tr>
                                     {isExpanded && (
                                         <tr>
-                                            <td colSpan={7} className="p-0 border-b border-slate-100">
+                                            <td colSpan={8} className="p-0 border-b border-slate-100">
                                                 <div className="bg-slate-50 p-4 border-t border-slate-200 shadow-inner">
                                                     <ConsultationsTable agendaId={agenda.id} />
                                                 </div>

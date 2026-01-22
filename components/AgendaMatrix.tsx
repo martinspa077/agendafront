@@ -9,6 +9,7 @@ interface AgendaSummaryItem {
         id: number;
         nombre: string;
         apellido: string;
+        numeroDocumento: string;
     };
     especialidad: {
         id: number;
@@ -99,6 +100,7 @@ export default function AgendaMatrix({ data, specialties, professionals, selecte
                         <thead>
                             <tr className="bg-slate-50 border-b border-slate-200 text-sm text-slate-600 font-semibold">
                                 <th className="p-4">Profesional</th>
+                                <th className="p-4">Documento</th>
                                 <th className="p-4">Especialidad</th>
                                 {monthHeaders.map(m => (
                                     <th key={m.key} className="p-4 text-center">{m.label}</th>
@@ -111,6 +113,9 @@ export default function AgendaMatrix({ data, specialties, professionals, selecte
                                     <tr key={item.vinculoId} className="hover:bg-slate-50 text-sm">
                                         <td className="p-4 font-medium text-slate-800">
                                             {item.profesional.apellido}, {item.profesional.nombre}
+                                        </td>
+                                        <td className="p-4 text-slate-600">
+                                            {item.profesional.numeroDocumento}
                                         </td>
                                         <td className="p-4 text-slate-600">
                                             {item.especialidad.nombre}
@@ -130,7 +135,7 @@ export default function AgendaMatrix({ data, specialties, professionals, selecte
                                 ))
                             ) : (
                                 <tr>
-                                    <td colSpan={2 + monthHeaders.length} className="p-8 text-center text-slate-400 italic">
+                                    <td colSpan={3 + monthHeaders.length} className="p-8 text-center text-slate-400 italic">
                                         No se encontraron resultados.
                                     </td>
                                 </tr>
